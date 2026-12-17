@@ -1,0 +1,28 @@
+Google's binaries are not in this GitHub copy.
+
+The six Mosey application packages and the native library
+libmosey_daemon_ffi.so that MoseyKit analyses are Google's software. They are
+archived, with every stored run, in the KU Leuven RDR record of the paper and
+are not redistributed on GitHub. The RDR record is linked from the top-level
+README.md.
+
+Put them here in one of two ways.
+
+  1. Restore them from the RDR record, from the repository root:
+
+       python3 fetch_evidence.py
+
+  2. Capture the build from your own Android device (tier 2):
+
+       bash 01_corpus/pull_build.sh
+
+SHA256SUMS.txt lists the digests of the files the paper analysed, version code
+39073, so either route can be checked:
+
+  cd 01_corpus/build_39073 && sha256sum -c --ignore-missing SHA256SUMS.txt
+
+A build pulled from a newer device will show a different version code and
+different digests. IDENTITY.txt records the device and build the stored copy
+came from.
+
+Once the files are in place, this note can be deleted.

@@ -1,0 +1,25 @@
+# MAPPING.txt
+#
+# Provenance for the working notes in this directory.
+#
+#   new name  <-  original name in the study tree
+#
+# The originals lived in the study's own working folder and were named for the
+# working session that produced them. They were renamed for this package so that
+# a reader who has never seen the study tree can navigate them. Nothing else
+# about the file changed except the anonymisation and chatter removal described
+# in README.md.
+
+static-analysis-notebook.md                   <- pillar1_analysis_notebook.md
+static-and-binary-analysis-findings.md        <- mosey_static_analysis_findings.md
+consolidated-project-notebook.md              <- mosey_project_notebook.md
+findings-register.md                          <- FINDINGS_CLEAN_7AUG.md
+findings-register-corrections.md              <- CORRECTIONS_7AUG_from_disclosure_chat.md
+reaudit-1-inventory-and-application-layer.md  <- REAUDIT_PART1_2.md
+reaudit-1-2-closed.md                         <- REAUDIT_PARTS_1_2_CLOSED.md
+reaudit-3-daemon-and-native-binaries.md       <- REAUDIT_PART3_DAEMON.md
+reaudit-4-device-evidence.md                  <- REAUDIT_PART4_DEVICE_EVIDENCE.md
+reaudit-5-document-crosscheck.md              <- REAUDIT_PART5_DOCUMENT_CROSSCHECK.md
+reaudit-6-native-deep-dive.md                 <- REAUDIT_PART6_NATIVE_DEEP.md
+upload-authorisation-and-consent-lifecycle.md <- ANSWERS_TO_PAPER_CHAT_8AUG.md
+adversarial-recheck-of-binary-claims.md       <- ADVERSARIAL_REVIEW_9AUG.md

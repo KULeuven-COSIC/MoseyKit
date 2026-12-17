@@ -1,0 +1,24 @@
+# MAPPING.txt
+#
+# Provenance for the working notes in this directory.
+#
+#   new name  <-  original name in the study tree
+#
+# The originals lived in the study's own working folder and were named for the
+# working session that produced them. They were renamed for this package so that
+# a reader who has never seen the study tree can navigate them. Nothing else
+# about the file changed except the anonymisation and chatter removal described
+# in README.md.
+
+election-rule-recovered.md                <- ELECTION_FINAL_7AUG.md
+election-record-precedence.md             <- ELECTION_TLV_PRECEDENCE_9AUG.md
+election-semantics-and-owl-lineage.md     <- OWL_LINEAGE_8AUG.md
+rebuilding-an-election-frame.md           <- Task_C_frame_editing_guide.md
+channel-and-regulatory-domain.md          <- CHANNEL_AND_REGION_12AUG.md
+adjudication-of-election-corrections.md   <- ADJUDICATION_7AUG.md
+side-by-side-election-divergence.md       <- HEADLINE_SIDE_BY_SIDE_8AUG.md
+injection-session-and-the-fcs-defect.md   <- SESSION_10AUG_ANALYSIS.md
+result-first-measured-divergence.md       <- RESULT_10AUG_1529_DIVERGENCE.md
+result-variant-matrix-retracted.md        <- RESULT_10AUG_MATRIX.md
+result-divergence-settled.md              <- RESULT_12AUG_DIVERGENCE_SETTLED.md
+result-election-variants-v6-v10-v11.md    <- RESULT_14AUG_ELECTION.md

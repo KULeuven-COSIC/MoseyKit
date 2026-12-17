@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1mm, y=1mm]
+\tikzset{
+  on/.style   = {draw=ink, line width=0.4pt, fill=amber},
+  off/.style  = {
+    draw=ink, 
+    line width=0.4pt, 
+    preaction={fill=pale},
+    pattern={Lines[angle=45,distance=3pt,line width=0.32pt]},
+    pattern color=ink!50
+  },
+  hdr/.style  = {font=\scriptsize, text=ink, align=center},
+  sml/.style  = {font=\tiny, text=ink, align=center},
+  row/.style  = {font=\fontsize{6.5pt}{7.5pt}\selectfont\bfseries, text=ink, rotate=90, anchor=center},
+  inon/.style = {font=\scriptsize, text=white},
+  inoff/.style= {font=\scriptsize, text=ink},
+  note/.style = {font=\tiny\itshape, text=ink, anchor=west},
+}
+\def\cw{24}
+\def\xa{0} \def\xb{24} \def\xc{48}
+\def\bh{7.5}
+\def\ya{8} \def\yb{-2}
+\foreach \x/\ch/\bd in {\xa/6/2.4, \xb/44/5, \xc/149/5} {
+  \node[hdr] at (\x+\cw/2,20.0) {channel \ch};
+  \node[sml] at (\x+\cw/2,17.3) {\bd\,GHz};
+}
+
+\node[row] at (\xa-2.5,\ya+\bh/2) {AirDrop};
+\draw[on]  (\xa,\ya) rectangle ++(2*\cw,\bh);
+\node[inon] at (\xa+\cw,\ya+\bh/2) {7,472 of 7,472 frames};
+\draw[off] (\xc,\ya) rectangle ++(\cw,\bh);
+\node[inoff] at (\xc+\cw/2,\ya+\bh/2) {0};
+
+\node[row] at (\xa-2.5,\yb+\bh/2) {Mosey};
+\draw[off] (\xa,\yb) rectangle ++(\cw,\bh);
+\node[inoff] at (\xa+\cw/2,\yb+\bh/2) {0};
+\draw[on]  (\xb,\yb) rectangle ++(\cw,\bh);
+\node[inon] at (\xb+\cw/2,\yb+\bh/2) {5,555 of 5,555};
+\draw[off] (\xc,\yb) rectangle ++(\cw,\bh);
+\node[inoff] at (\xc+\cw/2,\yb+\bh/2) {0};
+
+% \node[note] at (\xa,\yb-4.6) {one country table decides which 5\,GHz channel, and there is no second band to fall back on};
+\end{tikzpicture}

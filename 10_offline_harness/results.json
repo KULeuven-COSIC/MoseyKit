@@ -1,0 +1,450 @@
+[
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "the real 15:58 ss line parses",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "port 37829 recovered",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "a bare * is recognised as a wildcard bind",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "the owning pid is recovered",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "attribution by pid keeps it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "attribution by pid rejects somebody else's socket",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "a non-Mosey socket is not attributed to Mosey",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "both real LISTEN rows parse",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "hex port A869 is 43113, the port seen at 17:32",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "the all-zero v6 address is a wildcard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "uid filtering selects one socket",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "three cpu lines, intr ignored",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "iowait folded into idle",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "rubbish yields an empty map rather than an exception",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A7 dos_test.py pure parsers against REAL device output from 10 August",
+  "label": "None input is tolerated",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A8 dos_test.py drain estimator and conclusion logic",
+  "label": "a full drain gives a rate",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A8 dos_test.py drain estimator and conclusion logic",
+  "label": "a one-deep queue is refused rather than reported",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A8 dos_test.py drain estimator and conclusion logic",
+  "label": "no queue data at all is handled",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A8 dos_test.py drain estimator and conclusion logic",
+  "label": "a blind accept queue does not silently become an empty one",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A8 dos_test.py drain estimator and conclusion logic",
+  "label": "and the caveat is printed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "four addresses claiming metric 1 all fold into ours",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "the single Apple device beside the aerial is adopted as our iPad",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "so there are no strangers at all",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "every row carries the evidence for its verdict",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "our iPad, the loudest Apple device, is still adopted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "an Apple device 55 dB quieter is NOT adopted as ours",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "and it is not a stranger either: it cannot hear us",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "with two Apple devices equally close, neither is adopted on a guess, and the run is protected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "calling the stranger iPad does not make it ours",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "and it changes nothing at all about the verdicts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "an address the driver hands in is ours",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "and with an Apple device already known to be ours, a SECOND unclaimed Apple device is not adopted on a guess: that is the 11 August inversion, where telling the guard the truth switched it off",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "and our own injector address is ours",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "with our own iPad handed in by address, an unknown Apple device beside it is a STRANGER and not a second iPad of ours",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "and handing in nothing at all leaves the same device a stranger too",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "a device heard 39 times, one short of the floor, is not a stranger",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "one frame more, and it is",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "a device carrying under a tenth of the outside traffic is not a stranger on its own",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "an empty room does not raise and decides nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP A: pure functions, no I/O",
+  "test": "A11 classify_room decides the room on evidence, never on a name",
+  "label": "a room with signals but no metrics does not raise",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP C: matrix.py template selection and self-checks, replayed",
+  "test": "C3 no template: the reason given must match the cause",
+  "label": "a silent adapter exits 1, a failure, and not 3, which means a message this frame cannot carry",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP C: matrix.py template selection and self-checks, replayed",
+  "test": "C3 no template: the reason given must match the cause",
+  "label": "and the reason blames the adapter, not the phones",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E1 dos_test.py --self-test, the 120 checks it already carries",
+  "label": "the built-in self-test exits clean",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E1 dos_test.py --self-test, the 120 checks it already carries",
+  "label": "it really is a large suite: 119 checks, 0 failed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E1 dos_test.py --self-test, the 120 checks it already carries",
+  "label": "session.py has no equivalent entry point",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E1 dos_test.py --self-test, the 120 checks it already carries",
+  "label": "matrix.py has no equivalent entry point",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E1 dos_test.py --self-test, the 120 checks it already carries",
+  "label": "SELF TEST PASSED is printed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E2 dos_test.py --dry-run with no phone attached",
+  "label": "no device is a preflight stop, not a crash",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E2 dos_test.py --dry-run with no phone attached",
+  "label": "it says so in plain words",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E2 dos_test.py --dry-run with no phone attached",
+  "label": "an output directory is still written",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E2 dos_test.py --dry-run with no phone attached",
+  "label": "with a summary the operator can keep",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E3 dos_test.py --dry-run with a phone but nothing listening",
+  "label": "no listening socket is EXIT_FALSIFIED, a reportable result",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E3 dos_test.py --dry-run with a phone but nothing listening",
+  "label": "and it prints what each discovery route actually saw",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E4 door.py with Mosey not running",
+  "label": "it stops rather than watching a door that cannot exist",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E4 door.py with Mosey not running",
+  "label": "and it says so in words the operator can act on",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E4 door.py with Mosey not running",
+  "label": "a run directory was created",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E4 door.py with Mosey not running",
+  "label": "door.json is written even though the run could not start",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E4 door.py with Mosey not running",
+  "label": "door.log is written",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E4 door.py with Mosey not running",
+  "label": "the zip the operator is told to keep exists",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E4 door.py with Mosey not running",
+  "label": "the record says why it stopped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E5 door.py listener parsing against the real 10 August ss lines",
+  "label": "door.py's regex matches the real 15:58 line",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E5 door.py listener parsing against the real 10 August ss lines",
+  "label": "and recovers port 37829",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E5 door.py listener parsing against the real 10 August ss lines",
+  "label": "and recognises the wildcard bind",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "GROUP E: dos_test.py and door.py",
+  "test": "E5 door.py listener parsing against the real 10 August ss lines",
+  "label": "an IPv4-mapped IPv6 bind is not mistaken for a wildcard",
+  "ok": true,
+  "detail": ""
+ }
+]

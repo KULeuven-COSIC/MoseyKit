@@ -1,0 +1,23 @@
+# Runtime output. Every tool writes into a timestamped directory beside itself;
+# those belong to the operator's run, not to the repository.
+*_2[0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9]*/
+!*/results/*_2[0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9]*/
+10_offline_harness/work/
+10_offline_harness/state/
+loot/
+certs/
+
+# Never publish: the anonymiser and its mapping.
+tools/anonymise_evidence.py
+tools/.anonmap.json
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# Restored from the RDR record by fetch_evidence.py. They are not tracked on
+# GitHub: the stored runs, Google's binaries and the superseded first attempts.
+*/results/
+01_corpus/build_39073/*.apk
+01_corpus/build_39073/*.so
+12_superseded/

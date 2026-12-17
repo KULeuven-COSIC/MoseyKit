@@ -1,0 +1,152 @@
+Exact edits to make OpenDrop (seemoo-lab/opendrop, master) usable against Mosey.
+
+Use OpenDrop only as the independent cross-check, or if evil_twin.py fails for a
+reason you cannot explain. evil_twin.py exists because these five edits are all
+load-bearing and OpenDrop drags in zeroconf, libarchive, PIL and fleep.
+
+Apply with:  cd opendrop && patch -p1 < opendrop_mosey.patch
+Install with: pip3 install -e .
+Invoke with:
+
+    sudo -E python3 -m opendrop.cli receive -i awdl0 -d \
+         -n "Meeting Room iPad" -m "iPad13,4"
+
+  (`opendrop receive` is the same thing once installed. -d is required: without
+  it AirDropUtil.write_debug is a no-op and you get no request plists, which are
+  the evidence for ladder rungs 9 and 11. They land in ~/.opendrop/debug/.)
+
+To drive the inbound variant with OpenDrop instead of inbound_ask.py you must
+fake the discovery report, because `opendrop send` reads it rather than taking
+an address:
+
+    mkdir -p ~/.opendrop
+    cat > ~/.opendrop/discover.last.json <<'EOF'
+    [{"name":"Pixel","address":"fe80::5cc5:4dff:fe89:f211","port":34339,
+      "id":"aabbccddeeff","flags":136,"discoverable":true}]
+    EOF
+    sudo -E python3 -m opendrop.cli send -i awdl0 -r 0 -f ./payload.txt \
+         -n "NOT-A-REAL-DEVICE-1" -m "MacBookPro18,3"
+
+  Note `-n` sets SenderComputerName in the /Ask body (client.py send_ask), which
+  is exactly the field Mosey displays. Confirmed there is no cross-check against
+  discovery data anywhere in Lbqv;->c.
+
+---------------------------------------------------------------------------
+
+--- a/opendrop/config.py
++++ b/opendrop/config.py
+@@
+-        server_port=8771,
++        server_port=8770,
+
+  Why: 8771 does not appear anywhere in Mosey. Apple's port, and the port in
+  every observed Pixel connect attempt, is 8770. If you replay an iPad template
+  in inject_service.py the SRV record you hand the Pixel says 8770 too.
+
+--- a/opendrop/server.py
++++ b/opendrop/server.py
+@@ def _init_server
+     def _init_server(self):
+-        try:
+-            httpd = self.ServerClass(self.serveraddress, self.Handler)
+-        except OSError:
+-            # Address in use. Change port
+-            self.config.port = self.config.port + 1
+-            self.serveraddress = (self.serveraddress[0], self.config.port)
+-            httpd = self.ServerClass(self.serveraddress, self.Handler)
++        # Do NOT silently walk to another port: the Pixel dials the port in the
++        # SRV record it was handed, and a silent +1 is an unexplainable failure
++        # at ladder rung 7.
++        httpd = self.ServerClass(self.serveraddress, self.Handler)
+
+--- a/opendrop/server.py
++++ b/opendrop/server.py
+@@ def handle_discover
+         discover_answer = {
+             "ReceiverMediaCapabilities": media_capabilities_binary,
+             "ReceiverComputerName": self.config.computer_name,
+             "ReceiverModelName": self.config.computer_model,
++            # REQUIRED-ish for Mosey. Read at Lbtj;->a ins 138, defaults to ""
++            # when absent. If the value CONTAINS "Google" the target is dropped
++            # with "Skipping Google device". Send it explicitly so the one
++            # sender-side filter Mosey has is provably satisfied.
++            "Manufacturer": "Apple Inc.",
+         }
+
+--- a/opendrop/server.py
++++ b/opendrop/server.py
+@@ def handle_upload
+     def handle_upload(self):
+-        if self.headers.get("content-type", "").lower() != "application/x-cpio":
+-            logger.warning(
+-                f"Unsupported content-type: {self.headers.get('content-type')}"
+-            )
+-            self.send_response(406)  # Unprocessable Entity
+-            self.send_header("Content-Type", "application/x-cpio")
+-            self.send_header("Content-Length", 0)
+-            self.send_header("Connection", "close")
+-            self.end_headers()
+-            return
++        # Mosey's /Upload client (Lbtk;->a) sets Transfer-Encoding: chunked,
++        # Accept-Encoding: identity and Connection: keep-alive. Do not assume
++        # it sets Content-Type; rejecting with 406 here is an unforced failure
++        # at ladder rung 12.
++        logger.info(f"Upload content-type: {self.headers.get('content-type')}")
+
+@@
+-        if self.headers.get("transfer-encoding", "").lower() != "chunked":
+-            logger.warning("Expect chunked transfer encoding")
+-            self.send_response(400)  # Bad Request
+-            self.send_header("Transfer-Encoding", "Chunked")
+-            self.send_header("Content-Length", 0)
+-            self.send_header("Connection", "close")
+-            self.end_headers()
+-            return
++        if self.headers.get("transfer-encoding", "").lower() != "chunked":
++            logger.warning("Not chunked; reading Content-Length instead")
+
+--- a/opendrop/util.py
++++ b/opendrop/util.py
+@@ def get_ip_for_interface
+         for ip in interface.ips:
+-            if ip.is_IPv6 and ipv6:
++            # Take the LINK-LOCAL address specifically. awdl0 has exactly one
++            # in the intended configuration, but if addr_gen_mode left a
++            # stable-privacy address behind as well, "the first IPv6" is
++            # whichever the kernel happens to list first, and OpenDrop will
++            # then advertise an address the Pixel cannot route to.
++            if ip.is_IPv6 and ipv6 and str(ip.ip[0]).lower().startswith("fe80"):
+                 return ipaddress.IPv6Address(
+                     ip.ip[0]
+                 )  # first of (ip, flowinfo, scope_id) tuple
+
+--- a/opendrop/server.py
++++ b/opendrop/server.py
+@@ def get_properties
+     def get_properties(self):
+-        properties = {b"flags": str(self.config.flags).encode("utf-8")}
++        # Mosey publishes only `flags`, but its SENDER reads TXT key `_dc`
++        # (Lbtj;->a ins 182) to choose the share-sheet glyph:
++        #   "1" -> 3 (phone), "2" -> 1 (laptop); absent -> fall back to
++        #   ReceiverComputerName containing "iPad" -> 2 (tablet).
++        properties = {
++            b"flags": str(self.config.flags).encode("utf-8"),
++            b"_dc": b"2",
++        }
+         return properties
+
+---------------------------------------------------------------------------
+KNOWN REMAINING WEAKNESS, not patched
+
+opendrop/server.py and client.py both do
+
+    self.zeroconf = Zeroconf(interfaces=[str(self.ip_addr)], ...)
+
+with a bare link-local string and no scope id. Whether python-zeroconf joins
+ff02::fb on awdl0 rather than on the default route depends on the zeroconf
+version. Test it directly and do not assume:
+
+    sudo tcpdump -ni awdl0 -c 20 'udp port 5353'
+
+If you see nothing, mDNS is not your discovery route. Fall back to the injected
+Service Response TLV, which is the route with 2/2 prior evidence anyway.

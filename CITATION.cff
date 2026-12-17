@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use MoseyKit, please cite the paper listed under preferred-citation."
+title: "MoseyKit"
+doi: "10.48804/7FJW70"
+abstract: >-
+  MoseyKit is a toolkit for analysing Mosey, Google's AirDrop implementation in
+  Android Quick Share. It is the artefact of the USENIX Security 2027 paper
+  "Wish You Were Here: Security Analysis of Google's AirDrop Interoperability
+  in Android".
+type: software
+authors:
+  - given-names: Sayon
+    family-names: Duttagupta
+    affiliation: "COSIC, KU Leuven"
+    orcid: "https://orcid.org/0000-0002-3495-4641"
+  - given-names: Romir
+    family-names: Zadoo
+    affiliation: "IIT Patna"
+  - given-names: Amit Singh
+    family-names: Bhati
+    affiliation: "COSIC, KU Leuven"
+version: 1.0.0
+license: CC-BY-4.0
+repository-code: "https://github.com/KULeuven-COSIC/MoseyKit"
+keywords:
+  - AirDrop
+  - Quick Share
+  - Android
+  - AWDL
+  - Mosey
+  - interoperability
+  - reverse engineering
+  - wireless security
+preferred-citation:
+  type: conference-paper
+  title: "Wish You Were Here: Security Analysis of Google's AirDrop Interoperability in Android"
+  authors:
+    - given-names: Sayon
+      family-names: Duttagupta
+    - given-names: Romir
+      family-names: Zadoo
+    - given-names: Amit Singh
+      family-names: Bhati
+  collection-title: "36th USENIX Security Symposium (USENIX Security 27)"
+  conference:
+    name: "USENIX Security Symposium"
+  publisher:
+    name: "USENIX Association"
+  year: 2027

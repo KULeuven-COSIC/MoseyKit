@@ -1,0 +1,35 @@
+# Optional extras. The core reviewer path needs none of these: run_selftests.sh,
+# verify_claims.py, tests/ and 10_offline_harness/harness.py use the Python
+# standard library alone and run on Python 3.9 or newer.
+#
+#   pip install -r requirements.txt
+#
+# What each is for, and which component needs it:
+
+androguard>=3.3.5     # 02_static_analysis: verify_static_methods.py, method disassembly
+                      # and cross-references over the shipped packages.
+capstone>=5.0.0       # 02_static_analysis: index_native.py, AArch64 decode of the
+                      # native library's text section.
+pyelftools>=0.29      # 02_static_analysis: index_native.py, ELF sections and unwind
+                      # metadata for the .text coverage figure.
+scapy>=2.5.0          # 03_election: matrix.py and session.py, frame injection and
+                      # capture. Needs root. A stub in 10_offline_harness/stubs
+                      # substitutes for it when running the self-tests with no radio.
+zeroconf>=0.131       # 08_outbound: evil_twin.py, publishing the mDNS service
+                      # record the Apple receiver browses for.
+                      # 04_exposure_window: trigger_test.py, watching for the
+                      # bystander's announcement so the trigger can be timed.
+cryptography>=41.0    # 11_radio_tooling: airdrop_relay.py only. The outbound
+                      # client generates its self-signed certificate by shelling
+                      # out to openssl, so 08_outbound does not need this.
+
+# External binaries, not installable with pip. Each is needed only by the
+# component named beside it.
+#
+#   adb              every component that drives a handset (Android platform tools)
+#   readelf          02_static_analysis, section and unwind metadata
+#   llvm-objdump     02_static_analysis, the independent decoder cross-check.
+#                    crosscheck.py requires the --no-show-raw-insn form.
+#   iw, ip           03_election, monitor mode and regulatory domain
+#   tcpdump          03_election and 09_supporting, capture
+#   openssl          07_apple_comparison, probing a TLS service by hand

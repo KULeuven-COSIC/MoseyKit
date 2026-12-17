@@ -1,0 +1,219 @@
+\begin{table*}[p]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{tabular}{@{}l
+    >{\raggedright\arraybackslash}p{0.16\textwidth}
+    >{\raggedright\arraybackslash}p{0.245\textwidth}
+    >{\raggedright\arraybackslash}p{0.255\textwidth}
+    >{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+
+\toprule
+\textbf{ID} &
+\textbf{Property} &
+\textbf{Apple's AirDrop} &
+\textbf{Google's \M} &
+\textbf{Practical effect} \\
+\midrule
+
+\multicolumn{5}{@{}l}{\textit{Reach and rendezvous (R)}} \\
+
+\rowhi
+R1 &
+listener scope &
+AWDL interface only\textsuperscript{P,M} &
+wildcard listener on every address of the Android device &
+hosts beyond the AWDL link reach the listener \\
+
+\rowhi
+R2 &
+Wi-Fi network reachability &
+listener absent from the Wi-Fi network\textsuperscript{M} &
+prompt and file delivery over the Wi-Fi network &
+a host on the same Wi-Fi network raises the prompt \\
+
+\rowhi
+R3 &
+routed-network reachability &
+initial listener confined to link-local AWDL\textsuperscript{P} &
+file delivered over 25\,km of public IPv6 &
+remote delivery when the network admits it \\
+
+R4 &
+receive address scope &
+IPv6 link-local\textsuperscript{P} &
+IPv4 and IPv6, including global IPv6 &
+reachable beyond the local network \\
+
+R5 &
+port rendezvous &
+fixed port 8770\textsuperscript{P} &
+kernel-assigned within 7,116 candidate ports (12.8 bits) &
+a port search takes seconds \\
+
+R6 &
+port advertisement &
+published in the SRV record\textsuperscript{P} &
+service discovery omits the port &
+adds a short port search \\
+
+\midrule
+\multicolumn{5}{@{}l}{\textit{Identity and transport (I)}} \\
+
+\rowhi
+I1 &
+credential-backed identity &
+Apple ID chain in Contacts Only\textsuperscript{P} &
+no credential reaches the receive decision &
+any sender can claim any identity \\
+
+\rowhi
+I2 &
+sender-identity check &
+verified against the receiver's contacts in Contacts Only\textsuperscript{P,D} &
+no credential-backed identity check &
+a stranger can pose as a known sender \\
+
+I3 &
+TLS client authentication &
+no client certificate in the current flow\textsuperscript{P} &
+no client certificate requested &
+matches AirDrop \\
+
+I4 &
+TLS server authentication &
+self-signed certificate with no hostname check\textsuperscript{P} &
+accept-all trust manager and hostname verifier &
+matches AirDrop's sending side \\
+
+I5 &
+displayed sender identity &
+verified contact or sender-supplied device name\textsuperscript{P,D} &
+sender controls the displayed name and model &
+the attacker picks the name and icon shown \\
+
+\rowhi
+I6 &
+admission of non-contacts &
+code shown on the receiver for senders outside its contacts\textsuperscript{D} &
+no code before consent &
+a stranger reaches the prompt without a code \\
+
+\rowhi
+I7 &
+checks before consent &
+identity validated first in Contacts Only\textsuperscript{P} &
+seven checks, none authenticates identity &
+a forged request passes every check \\
+
+\midrule
+\multicolumn{5}{@{}l}{\textit{Consent and activation (C)}} \\
+
+\rowhi
+C1 &
+reception trigger &
+receiver enables AirDrop visibility\textsuperscript{D} &
+nearby Apple discovery opens the listener without a file &
+a bystander's AirDrop opens the listener \\
+
+C2 &
+consent prompt &
+verified contact or sender-supplied identity\textsuperscript{P,D} &
+sender controls all four displayed fields &
+the victim judges only attacker-chosen content \\
+
+C3 &
+delivery decision &
+user's decision controls delivery\textsuperscript{P,D} &
+Accept controls \texttt{/Upload} &
+delivery still needs Accept \\
+
+C4 &
+own-device auto-accept &
+verified same-account identity required\textsuperscript{P} &
+automatic acceptance disabled, Accept always required &
+every delivery needs the victim's Accept \\
+
+\midrule
+\multicolumn{5}{@{}l}{\textit{Wireless link and election (W)}} \\
+
+W1 &
+advertised channels &
+channels 6 and 44 together\textsuperscript{M} &
+one country-selected channel, 44 in our region &
+the link lacks a 2.4\,GHz fallback \\
+
+\rowhi
+W2 &
+infrastructure Wi-Fi while sharing &
+retains infrastructure Wi-Fi alongside AWDL\textsuperscript{M} &
+drops and rejoins Wi-Fi while the listener stays open &
+the rejoin tells the attacker when to search \\
+
+W3 &
+reverse path over infrastructure Wi-Fi &
+transfer remains on AWDL\textsuperscript{P} &
+radio concurrency blocks the reverse path &
+the attack targets Android as the receiver \\
+
+W4 &
+frame lacking one capability element &
+accepts the forged master directly\textsuperscript{M} &
+rejects it directly, then adopts it after Apple relays it &
+a rejected frame arrives through Apple \\
+
+W5 &
+conflicting election records &
+records agree in genuine traces%
+\textsuperscript{M}\textsuperscript{\ensuremath{\dagger}} &
+either record independently selects the master &
+either record steers Android's election \\
+
+\midrule
+\multicolumn{5}{@{}l}{\textit{Wi-Fi network exposure and lifetime (L)}} \\
+
+L1 &
+listener before discovery &
+no listener on the Wi-Fi network\textsuperscript{P,M} &
+absent while idle &
+idle device stays closed \\
+
+\rowhi
+L2 &
+listener after discovery, with no connection &
+no listener on the Wi-Fi network\textsuperscript{P,M} &
+open beyond one hour &
+one discovery opens it for over an hour \\
+
+L3 &
+listener after a first connection &
+no listener on the Wi-Fi network\textsuperscript{P,M} &
+closes 43.0--45.7\,s after a first connection &
+44\,s suffice for a complete transfer \\
+
+L4 &
+Everyone visibility &
+ten minutes\textsuperscript{D} &
+ten minutes &
+same on both \\
+
+\bottomrule
+\end{tabular}
+
+\caption{\textbf{Apple's AirDrop and Google's \M compared.}
+We compare 26 properties across reach, identity, consent, wireless operation,
+election, and lifetime. Shading marks the ten properties that expand the
+reachable sender set, remove identity checks, let a nearby third party activate
+reception, or determine the listener's lifetime on the Wi-Fi network. The last
+column states the practical effect of each difference. Apple
+superscripts identify our measurements (\textsuperscript{M}), prior academic
+work (\textsuperscript{P}), and Apple's documentation
+(\textsuperscript{D}). \textsuperscript{\ensuremath{\dagger}} marks an
+Apple entry measured on genuine traces alone. The \M column reports our
+binary and runtime findings throughout, except for Google's documented
+ten-minute visibility interval.}
+
+\label{tab:full}
+\end{table*}

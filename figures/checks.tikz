@@ -1,0 +1,85 @@
+\begin{tikzpicture}[x=1mm, y=1mm]
+
+\tikzset{
+  ep/.style   = {draw=ink, line width=0.45pt, fill=pale, minimum width=62mm,
+                 inner sep=3.4pt, align=center, font=\scriptsize, text=ink,
+                 rounded corners=0.7mm},
+  goal/.style = {draw=ink, line width=0.8pt, fill=amber, minimum width=62mm,
+                 inner sep=3.6pt, align=center, font=\scriptsize, text=white,
+                 rounded corners=0.7mm},
+  ends/.style = {draw=ink, line width=0.45pt, fill=pale!18!white, minimum width=38mm,
+                 inner sep=2.8pt, align=center, font=\scriptsize, text=ink,
+                 rounded corners=0.7mm},
+  fl/.style   = {draw=ink, line width=0.5pt, -{Stealth[length=1.5mm]}},
+  ex/.style   = {draw=ink!60, line width=0.4pt, -{Stealth[length=1.3mm]},
+                 rounded corners=1mm},
+  code/.style = {font=\tiny, text=ink!75, anchor=west},
+}
+
+\def\M{0}
+
+% Each list sits in a box as wide as the widest list, so the three lists share one
+% left edge and the numbers 1 to 12 line up. The widest list keeps its centred place.
+\newlength{\chkw}\newlength{\chktmp}
+\newcommand{\chkfit}[1]{\settowidth{\chktmp}{\pgfinterruptpicture\scriptsize #1\endpgfinterruptpicture}\ifdim\chktmp>\chkw \global\chkw=\chktmp \fi}
+
+\chkfit{\begin{tabular}{@{}l@{}}
+  \textbf{/Discover}\\[1pt]
+  1.\ this Android device has a name
+\end{tabular}}
+\chkfit{\begin{tabular}{@{}l@{}}
+  \textbf{/Ask}\\[1pt]
+  2.\ the request parses\\
+  3.\ this Android device has a name\\
+  4.\ no other transfer is running\\
+  5.\ one file entry carries a type and a name\\
+  6.\ the disk has room\\
+  7.\ this transfer ID is free
+\end{tabular}}
+\chkfit{\begin{tabular}{@{}l@{}}
+  \textbf{/Upload}\\[1pt]
+  8.\ the content type names a supported archive\\
+  9.\ the declared byte count is present\\
+  10.\ a pending transfer key matches\\
+  11.\ its stored sender address matches\\
+  12.\ its accept step is unused
+\end{tabular}}
+
+\node[ends] (in)  at (\M,0)   {a stranger's packet};
+
+\node[ep]   (d)   at (\M,-10) {\makebox[\chkw][l]{\begin{tabular}{@{}l@{}}
+  \textbf{/Discover}\\[1pt]
+  1.\ this Android device has a name
+\end{tabular}}};
+
+\node[ep]   (a1)  at (\M,-30) {\makebox[\chkw][l]{\begin{tabular}{@{}l@{}}
+  \textbf{/Ask}\\[1pt]
+  2.\ the request parses\\
+  3.\ this Android device has a name\\
+  4.\ no other transfer is running\\
+  5.\ one file entry carries a type and a name\\
+  6.\ the disk has room\\
+  7.\ this transfer ID is free
+\end{tabular}}};
+
+\node[goal] (p)   at (\M,-49) {the prompt appears, under the name we chose};
+
+\node[ep]   (u)   at (\M,-66) {\makebox[\chkw][l]{\begin{tabular}{@{}l@{}}
+  \textbf{/Upload}\\[1pt]
+  8.\ the content type names a supported archive\\
+  9.\ the declared byte count is present\\
+  10.\ a pending transfer key matches\\
+  11.\ its stored sender address matches\\
+  12.\ its accept step is unused
+\end{tabular}}};
+
+\node[ends] (out) at (\M,-82) {the file lands};
+
+\foreach \x/\y in {in/d, d/a1, a1/p, p/u, u/out} { \draw[fl] (\x) -- (\y); }
+
+
+\foreach \n/\code in {d/500, a1/401\ or\ 500, u/500} {
+  \draw[ex] ([xshift=18mm]\n.south) -- ++(0,-2.6) -- ++(8,0)
+            node[code, xshift=0.8pt] {\code};
+}
+\end{tikzpicture}

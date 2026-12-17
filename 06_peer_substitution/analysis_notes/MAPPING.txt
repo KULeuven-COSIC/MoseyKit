@@ -1,0 +1,29 @@
+# MAPPING.txt
+#
+# Provenance for the working notes in this directory.
+#
+#   new name  <-  original name in the study tree
+#
+# The originals lived in the study's own working folder and were named for the
+# working session that produced them. They were renamed for this package so that
+# a reader who has never seen the study tree can navigate them. Nothing else
+# about the file changed except the anonymisation and chatter removal described
+# in README.md.
+#
+# Three of these came from the top level of the study tree rather than from the
+# reverse-engineering folder; their original paths are given in full.
+
+attack-path-scoreboard.md                       <- ATTACK_SCOREBOARD_10AUG.md
+apparatus-and-results-notebook.md               <- NOTEBOOK.md (study tree root)
+test-inventory.md                               <- TESTS_INVENTORY.md (study tree root)
+address-family-experiment.md                    <- EXPERIMENTS_IPV6_17AUG.md (study tree root)
+result-head-of-line-blocking.md                 <- RESULT_10AUG_DOS.md
+result-ephemeral-listener.md                    <- RESULT_10AUG_EPHEMERAL_LISTENER.md
+result-four-experiments.md                      <- RESULT_11AUG_ALL_FOUR.md
+result-inbound-runs-and-a-silent-transmitter.md <- RESULT_12AUG_EVIL_TWIN_INBOUND.md
+result-tracking-reanalysis.md                   <- RESULT_12AUG_TRACKING_AND_MATRIX.md
+result-delivery-and-exposure-window.md          <- RESULT_13AUG_ALL_THREE.md
+result-peer-substitution-complete.md            <- RESULT_13AUG_EVIL_TWIN_COMPLETE.md
+result-port-search.md                           <- RESULT_14AUG_THE_PORT.md
+result-apple-reachability-control.md            <- RESULT_14AUG_APPLE_FAIR.md
+result-experiment-scoreboard.md                 <- RESULT_14AUG_EVERYTHING.md

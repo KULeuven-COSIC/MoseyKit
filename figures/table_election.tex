@@ -1,0 +1,39 @@
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.265\textwidth}
+                    c r c r
+                    c >{\raggedright\arraybackslash}p{0.255\textwidth}@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Apple device}} & \multicolumn{2}{c}{\textbf{Android device}}
+   & & \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+ & changed property & response & named / sent & response & named / sent & agree & interpretation \\
+\midrule
+V0 & control, baseline         & \mdir\,\mrel & 302 / 325 & \mdir & 247 / 250 & yes & both act on the frame \\
+V1 & protocol version byte     & \mign        &   0 / 384 & \mign &   0 / 237 & yes & both check the version \\
+V2 & protocol type byte        & \mign        &   0 / 361 & \mign &   0 / 256 & yes & both check the type \\
+\rowhi
+V3 & radio-capability element deleted & \mdir & \textbf{315 / 330} & \mrel & \textbf{252 / 264}
+   & \textbf{\textcolor{amber}{no}} & \textbf{Apple direct, Android relay} \\
+V4 & malformed element placed first & \mign & 0 / 369 & \mign & 0 / 264 & yes & both discard the frame \\
+\rowhi
+V5 & sent to an address the Android device had stopped using & \mrel & \textbf{135 / 281} & \mdir & \textbf{225 / 225}
+   & \textbf{\textcolor{amber}{no}} & \textbf{Android acts on the stale address} \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{The paired differential matrix.} We copied one \textasciitilde$1$~KiB frame from the
+Apple device and changed one intended property per row while both devices transmitted. Every device
+on this link publishes which other device it currently follows as master, so \emph{named} is how many
+of that device's own frames named the master we forged and \emph{sent} is how many frames it
+transmitted in the burst. \mdir\ means it named our master directly, \mrel\ means it named our master
+and credited a neighbour for it, and \mign\ means it named our master in nothing it sent. The
+\emph{agree} column compares the marks alone, so a row can carry two similar counts and
+still disagree. V3 is such a row. Both devices ended up following our master, one by acting
+on our frame and one by taking it from Apple. Shading identifies the two inputs that produced
+different decisions in the shipped implementations.}
+\label{tab:matrix}
+\end{table*}

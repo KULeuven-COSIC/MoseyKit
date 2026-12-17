@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm, y=1mm]
+\tikzset{
+  head/.style = {draw=ink, line width=0.5pt, fill=pale, font=\tiny, text=ink,
+                 inner sep=2.2pt, minimum height=4.6mm, text width=26mm, align=center},
+  life/.style = {draw=ink, line width=0.35pt, dash pattern=on 1.2pt off 1.4pt},
+  msg/.style  = {draw=ink, line width=0.45pt, -{Stealth[length=1.5mm]}},
+  lab/.style  = {font=\tiny, text=ink, midway, above=0.3pt, fill=white, inner sep=0.8pt},
+  note/.style = {font=\tiny, text=ink, fill=white, draw=ink!35, line width=0.3pt,
+                 inner sep=1.8pt, text width=30mm, align=center, rounded corners=0.5mm},
+  band/.style = {font=\tiny\bfseries, text=ink, anchor=west},
+  ban/.style  = {draw=ink, line width=0.5pt, fill=pale!45!white, font=\tiny,
+                 text=ink, inner sep=2.2pt, text width=68mm, align=center},
+}
+\def\S{18} \def\R{64}
+\draw[fill=pale!18!white, draw=none] (0,-6) rectangle (82,-58);
+\node[band] at (0.5,-8.6) {one peer-to-peer link, and no route off it};
+
+\draw[msg] (\S,-14) -- (\R,-14) node[lab] {browse \texttt{\_airdrop.\_tcp} on \texttt{awdl0}};
+\draw[msg] (\R,-19) -- (\S,-19) node[lab] {\texttt{SRV}, port 8770};
+\draw[msg] (\S,-25) -- (\R,-25) node[lab] {\texttt{/Discover}, with a hashed identity};
+\node[note] at (\R,-31) {matched against the receiver's own address book};
+\draw[msg] (\S,-38) -- (\R,-38) node[lab] {\texttt{/Ask}, under a validated name};
+\node[note] at (\R,-44) {the prompt names somebody the user knows};
+\draw[msg] (\R,-50) -- (\S,-50) node[lab] {200, once the user taps Accept};
+\draw[msg] (\S,-55) -- (\R,-55) node[lab] {\texttt{/Upload}};
+
+\draw[life] (\S,-3) -- (\S,-58);
+\draw[life] (\R,-3) -- (\R,-58);
+\node[head] at (\S,0) {an Apple device\\(sender)};
+\node[head] at (\R,0) {an Apple device\\(receiver)};
+\node[ban] at (41,-63) {every packet crossed one radio link};
+\end{tikzpicture}

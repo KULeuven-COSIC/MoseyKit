@@ -1,0 +1,75 @@
+
+\begin{tikzpicture}[x=1mm, y=1mm]
+
+\tikzset{
+  std/.style  = {draw=ink, line width=0.4pt, fill=pale},
+  prop/.style = {draw=ink, line width=0.4pt, fill=amber},
+}
+
+% #1 x  #2 y  #3 w  #4 h  #5 style  #6 text colour  #7 label  #8 sub-label
+\newcommand{\cel}[8]{%
+  \draw[#5] (#1,#2) rectangle ++(#3,#4);
+  \node[inner sep=0pt, align=center, text=#6, font=\scriptsize]
+       at (#1+#3/2, #2+#4/2+\ifx&#8&0\else1.3\fi) {#7};%
+  \ifx&#8&\else
+    \node[inner sep=0pt, align=center, text=#6, font=\tiny\itshape]
+         at (#1+#3/2, #2+#4/2-1.6) {#8};%
+  \fi
+}
+
+% ---- geometry ----------------------------------------------------------
+\def\TW{40}     % tower width
+\def\BX{44}     % second tower origin
+\def\SA{23}     % mosey0 column
+\def\SB{16}     % wlan0  column
+\def\G{1}
+
+\def\ya{0}      % 802.11, spans both
+\def\yb{5.4}    % link layer
+\def\yc{13.0}   % interface
+\def\yd{21.0}   % TCP
+\def\ye{28.0}   % TLS
+\def\yf{32.8}   % HTTP
+\def\yg{37.6}   % property lists
+\def\yh{42.4}   % AirDrop
+
+% ---- one radio standard under both -------------------------------------
+\cel{0}{\ya}{84}{4.6}{std}{ink}{802.11 physical and MAC layers}{}
+
+% ======================= Apple ==========================================
+\cel{0}{\yb}{\TW}{6.8}{prop}{white}{AWDL}{}
+\cel{0}{\yc}{\TW}{7.2}{std}{ink}{\texttt{awdl0}}{fe80::/10, link-local}
+\cel{0}{\yd}{\TW}{6.2}{std}{ink}{TCP over IPv6}{}
+\cel{0}{\ye}{\TW}{4.2}{std}{ink}{TLS}{}
+\cel{0}{\yf}{\TW}{4.2}{std}{ink}{HTTP}{}
+\cel{0}{\yg}{\TW}{4.2}{std}{ink}{Apple property lists}{}
+\cel{0}{\yh}{\TW}{6.8}{prop}{white}{AirDrop}{/Discover \ /Ask \ /Upload}
+
+% ======================= Mosey ==========================================
+\cel{\BX}{\yb}{\SA}{6.8}{prop}{white}{AWDL}{reimplemented}
+\cel{\BX+\SA+\G}{\yb}{\SB}{6.8}{std}{ink}{Wi-Fi}{}
+\cel{\BX}{\yc}{\SA}{7.2}{std}{ink}{\texttt{mosey0}}{fe80::/10}
+\cel{\BX+\SA+\G}{\yc}{\SB}{7.2}{std}{ink}{\texttt{wlan0}}{routable}
+\cel{\BX}{\yd}{\TW}{6.2}{std}{ink}{TCP over IPv4 and IPv6}{}
+\cel{\BX}{\ye}{\TW}{4.2}{std}{ink}{TLS}{}
+\cel{\BX}{\yf}{\TW}{4.2}{std}{ink}{HTTP}{}
+\cel{\BX}{\yg}{\TW}{4.2}{std}{ink}{Apple property lists}{}
+\cel{\BX}{\yh}{\TW}{6.8}{prop}{white}{AirDrop}{reimplemented}
+
+% ---- headings ----------------------------------------------------------
+\node[inner sep=0pt, font=\footnotesize] at (\TW/2, 54.0) {AirDrop};
+\node[inner sep=0pt, font=\tiny\itshape] at (\TW/2, 51.0)
+     {Apple's implementation};
+\node[inner sep=0pt, font=\footnotesize] at (\BX+\TW/2, 54.0) {Mosey};
+\node[inner sep=0pt, font=\tiny\itshape] at (\BX+\TW/2, 51.0)
+     {Google's implementation};
+
+% ---- legend ------------------------------------------------------------
+\def\yl{-5.8}
+\draw[std]  (0,\yl) rectangle ++(3,2.2);
+\node[font=\tiny, anchor=west] at (4,\yl+1.1) {a published standard};
+\draw[prop] (40,\yl) rectangle ++(3,2.2);
+\node[font=\tiny, anchor=west] at (44,\yl+1.1)
+     {Apple's own, undocumented};
+
+\end{tikzpicture}

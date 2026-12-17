@@ -1,0 +1,72 @@
+
+\begin{tikzpicture}[x=1mm, y=1mm]
+\tikzset{
+  head/.style = {draw=ink, line width=0.5pt, fill=pale, font=\footnotesize, text=ink,
+                 inner sep=2.6pt, minimum height=5.4mm, text width=38mm, align=center},
+  advh/.style = {draw=ink, line width=0.5pt, fill=amber, font=\footnotesize, text=white,
+                 inner sep=2.6pt, minimum height=5.4mm, text width=38mm, align=center},
+  ban/.style  = {draw=ink, line width=0.6pt, fill=amber, font=\footnotesize, text=white,
+                 inner sep=2.6pt, minimum width=125.83mm},
+  life/.style = {draw=ink, line width=0.35pt, dash pattern=on 1.2pt off 1.4pt},
+  msg/.style  = {draw=ink, line width=0.5pt, -{Stealth[length=1.7mm]}},
+  amsg/.style = {draw=amber, line width=0.85pt, -{Stealth[length=1.7mm]}},
+  lab/.style  = {font=\scriptsize, text=ink, midway, above=0.3pt, fill=white, inner sep=0.9pt},
+  alab/.style = {font=\scriptsize, text=amber, midway, above=0.3pt, fill=white, inner sep=0.9pt},
+  note/.style = {font=\scriptsize, text=ink, fill=white, draw=ink!35, line width=0.3pt,
+                 inner sep=1.9pt, text width=48mm, align=center, rounded corners=0.6mm},
+  side/.style = {font=\scriptsize, text=ink, anchor=east, text width=39mm, align=right,
+                 execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  bar/.style  = {draw=ink, line width=0.35pt, fill=pale},
+  clk/.style  = {font=\scriptsize\bfseries, text=amber, anchor=west},
+  stg/.style  = {font=\scriptsize\bfseries, rotate=90, anchor=center},
+}
+\def\A{32} \def\V{88} \def\D{144}
+\def\L{8} \def\Rr{168}
+
+% ---- stage bands, the ramp rising toward the attack ----------------------
+\draw[fill=pale!22!white, draw=none] (\L,-5)   rectangle (\Rr,-32);
+\draw[fill=pale!45!white, draw=none] (\L,-34)  rectangle (\Rr,-52);
+\draw[fill=pale!66!white, draw=none] (\L,-54)  rectangle (\Rr,-68);
+\draw[fill=pale!88!white, draw=none] (\L,-70)  rectangle (\Rr,-108);
+\node[stg, text=ink]   at (12,-18.5) {discovery};
+\node[stg, text=ink]   at (12,-43)   {Wi-Fi drop};
+\node[stg, text=ink]   at (12,-61)   {reachability};
+\node[stg, text=amber] at (12,-89)   {the attack};
+
+% ---- discovery ----------------------------------------------------------
+\node[note] at (\A,-10) {AirDrop discovery opens briefly and the Android device appears};
+\draw[msg] (\A,-19) -- (\V,-19) node[lab] {AWDL action frames, on the channel the region selects};
+\node[note] at (\V,-26) {\texttt{mosey0} comes up, and the listener binds every address the
+                         Android device holds 54\,ms later};
+
+% ---- eviction -----------------------------------------------------------
+\draw[bar] (\V-1.6,-37) rectangle (\V+1.6,-49);
+\node[side] at (\V-5,-43) {\texttt{mosey0} displaces infrastructure Wi-Fi, and reassociation tells the attacker when to search};
+\draw[amsg] (\D,-38) -- (\V+2,-38) node[alab] {sweep odd ports 32{,}768 to 47{,}000};
+\draw[msg]  (\V+2,-48) -- (\D,-48) node[lab] {no answer while the device is off Wi-Fi};
+
+% ---- reachability -------------------------------------------------------
+\node[side] at (\V-5,-61) {each session gets a fresh port, so the search runs again};
+\draw[amsg] (\D,-58) -- (\V,-58) node[alab] {sweep the same 7{,}116 ports};
+\draw[msg]  (\V,-65) -- (\D,-65) node[lab] {one port answers, after a 1.1\,s sweep};
+
+% ---- the attack ---------------------------------------------------------
+\node[side] at (\V-5,-86) {seven receiver-state and syntax checks run before the prompt};
+\draw[amsg] (\D,-74)  -- (\V,-74)  node[alab] {TLS 1.3, and we hold no credential};
+\draw[amsg] (\D,-79)  -- (\V,-79)  node[alab] {\texttt{/Discover}};
+\draw[msg]  (\V,-84)  -- (\D,-84)  node[lab] {the Android device returns its name};
+\draw[amsg] (\D,-89)  -- (\V,-89)  node[alab] {\texttt{/Ask}, under a name we chose};
+\node[note] at (\V,-95) {the prompt names a device that does not exist};
+\draw[msg]  (\V,-101) -- (\D,-101) node[lab] {200, once the victim taps Accept};
+\draw[amsg] (\D,-106) -- (\V,-106) node[alab] {\texttt{/Upload}, and the attacker's image lands};
+% \node[clk] at (\D+3,-106) {9.4\,s};
+
+% ---- lifelines and heads, drawn last so they sit on top -----------------
+\draw[life] (\A,-2.8) -- (\A,-108);
+\draw[life] (\V,-2.8) -- (\V,-108);
+\draw[life] (\D,-2.8) -- (\D,-108);
+\node[head] (ha) at (\A,0) {a nearby Apple device};
+\node[head] (hv) at (\V,0) {the Android device (victim)};
+\node[advh] (hd) at (\D,0) {the attacker};
+\node[ban] at (88,-113) {the victim accepted, and a file the attacker chose was written and rendered};
+\end{tikzpicture}
