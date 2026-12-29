@@ -1,17 +1,23 @@
+<div align="center">
+
 # MoseyKit
 
-**A toolkit for analysing [Mosey](https://blog.google/security/android-quick-share-support-for-airdrop-security/), Google's AirDrop implementation in [Android](https://www.android.com/quick-share/with-iphone/) [Quick Share](https://support.google.com/android/answer/9286773)**
+### Security Toolkit for Google's AirDrop Interoperability in Android
 
 [![USENIX Security 2027](https://img.shields.io/badge/USENIX%20Security-2027-blue)](https://www.usenix.org/conference/usenixsecurity27)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
+[![Licence: CC BY 4.0](https://img.shields.io/badge/Licence-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
+[![RDR DOI](https://img.shields.io/badge/RDR%20DOI-10.48804%2F7FJW70-orange)](https://doi.org/10.48804/7FJW70)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB)](#requirements)
 [![Platform: Linux | macOS](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS-informational)](#requirements)
 [![Self-tests: no hardware needed](https://img.shields.io/badge/Self--tests-no%20hardware%20needed-brightgreen)](#quick-start-no-hardware)
-[![DOI](https://img.shields.io/badge/DOI-10.48804%2F7FJW70-orange)](https://doi.org/10.48804/7FJW70)
+
+A practical toolkit to test whether [Mosey](https://blog.google/security/android-quick-share-support-for-airdrop-security/), Google's AirDrop implementation in [Android](https://www.android.com/quick-share/with-iphone/) [Quick Share](https://support.google.com/android/answer/9286773), keeps AirDrop's proximity boundary.
+
+</div>
 
 MoseyKit is the first public, open-source toolkit for **Mosey**, the component that lets Android's [Quick Share](https://support.google.com/android/answer/9286773) exchange files with Apple's [AirDrop](https://support.apple.com/en-us/119857). Google [added this interoperability](https://blog.google/products-and-platforms/platforms/android/quick-share-airdrop/) in November 2025, starting with the Pixel 10 family. MoseyKit recovers what Mosey does from its shipped binaries, measures when and from where its listener can be reached, and runs the **peer-substitution attack** from our paper against devices you own.
 
-MoseyKit is also the artefact of our USENIX Security 2027 paper, *Wish You Were Here: Security Analysis of Google's AirDrop Interoperability in Android*. [REPRODUCE.md](REPRODUCE.md) maps every major claim of the paper to a command, the values to enter and the expected output.
+This repository also contains the artefact for the paper **Wish You Were Here: Security Analysis of Google's AirDrop Interoperability in Android**, which will appear at USENIX Security 2027.
 
 With MoseyKit you can
 
@@ -30,22 +36,27 @@ Mosey discovers peers over [AWDL](https://arxiv.org/abs/1808.03156), Apple's pee
 ## Contents
 
 - [Citation](#citation)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Quick start, no hardware](#quick-start-no-hardware)
-- [Running the attack on your own devices](#running-the-attack-on-your-own-devices)
-- [The toolkit, component by component](#the-toolkit-component-by-component)
-- [Stored runs, and how to read them](#stored-runs-and-how-to-read-them)
-- [Scripts and their parameters](#scripts-and-their-parameters)
+- [Disclaimer and Responsible Use](#disclaimer-and-responsible-use)
+- [Setup and Requirements](#setup-and-requirements)
+  - [Requirements](#requirements)
+  - [Installation](#installation)
+  - [Quick start, no hardware](#quick-start-no-hardware)
+- [Usage](#usage)
+  - [Running the attack on your own devices](#running-the-attack-on-your-own-devices)
+  - [The toolkit, component by component](#the-toolkit-component-by-component)
+  - [Scripts and their parameters](#scripts-and-their-parameters)
+- [Results and evaluated devices](#results-and-evaluated-devices)
+  - [Devices and builds we tested](#devices-and-builds-we-tested)
+  - [Stored runs, and how to read them](#stored-runs-and-how-to-read-them)
+  - [Reproducing the paper](#reproducing-the-paper)
 - [Data and Google's binaries](#data-and-googles-binaries)
-- [Reproducing the paper](#reproducing-the-paper)
-- [Devices and builds we tested](#devices-and-builds-we-tested)
 - [Repository structure](#repository-structure)
+- [See also](#see-also)
 - [Acknowledgements](#acknowledgements)
 
 ## Citation
 
-If you use MoseyKit, please cite our paper.
+If you find this work useful, please consider citing the paper:
 
 ```bibtex
 @inproceedings{duttagupta2027wish,
@@ -60,7 +71,16 @@ If you use MoseyKit, please cite our paper.
 
 `CITATION.cff` holds the same information for GitHub's "Cite this repository" button.
 
-## Requirements
+## Disclaimer and Responsible Use
+
+MoseyKit is provided so that others can reproduce our evaluation and test devices they own. Use it only for authorised security research on devices you own or have explicit permission to test. The attack shows a file request on an Android device and delivers the file once it is accepted, so never run it against other people's devices. The election experiments transmit Wi-Fi frames, so check that your adapter and transmit power comply with local regulations. We ran every experiment on devices owned by the authors or their institution, and every offer we sent carried the name `NOT-A-REAL-DEVICE-1`.
+
+## Setup and Requirements
+
+> [!NOTE]
+> **Summary.** A laptop with Python 3.9 or later runs the self-tests and checks every claim of the paper from the stored runs, starting with `bash run_selftests.sh --tooling-only`. The attack also needs an Android device that can receive from AirDrop and any Apple device nearby.
+
+### Requirements
 
 Each component states the hardware tier it needs.
 
@@ -77,7 +97,7 @@ Google's [Quick Share help page](https://support.google.com/android/answer/92867
 
 On macOS, the terminal you run MoseyKit from needs Local Network permission. Without it every connection attempt and every mDNS socket fails silently, and a run looks like a negative result.
 
-## Installation
+### Installation
 
 ```bash
 git clone https://github.com/KULeuven-COSIC/MoseyKit.git
@@ -92,7 +112,7 @@ python3 fetch_evidence.py
 
 `fetch_evidence.py` downloads one archive from the paper's [KU Leuven RDR record](https://doi.org/10.48804/7FJW70), checks its SHA-256 digest and unpacks it into the repository. If you downloaded the archive yourself, run `python3 fetch_evidence.py --archive MoseyKit-1.0.0-evidence.tar.gz`. `python3 fetch_evidence.py --check` reports what is in place and changes nothing. The full archive on RDR, `MoseyKit-1.0.0-full.tar.gz`, already holds everything, so this step is needed only for a GitHub clone.
 
-## Quick start, no hardware
+### Quick start, no hardware
 
 ```bash
 bash run_selftests.sh --tooling-only
@@ -102,7 +122,9 @@ This runs the seven built-in self-tests, the offline harness and 183 unit tests,
 
 Part A of [REPRODUCE.md](REPRODUCE.md) then checks every major claim of the paper from the stored runs, on the same laptop, in about ten minutes.
 
-## Running the attack on your own devices
+## Usage
+
+### Running the attack on your own devices
 
 This is the paper's central experiment, at tier 3. Every flag is documented in `06_peer_substitution/README.md` and `06_peer_substitution/_PARAMETERS.md`.
 
@@ -150,7 +172,7 @@ TransferID mode: none   value: (not sent)
 
 **Two things that stop it.** If no port is found, the AirDrop activation never reached the Android device, so repeat step 3. Sending one photo from the Apple device and accepting it also opens the listener. If `/Upload` returns `500`, you are not using `--tid none`. That is the one mode that completes, and `upload_key.py` is the controlled experiment that settled it.
 
-## The toolkit, component by component
+### The toolkit, component by component
 
 Every component has its own `README.md` with the commands to run it, and a `_PARAMETERS.md` that documents every flag, its default and when to change it.
 
@@ -173,7 +195,35 @@ Every component has its own `README.md` with the commands to run it, and a `_PAR
 
 [REPRODUCE.md](REPRODUCE.md) walks through every claim and experiment step by step, and [docs/DATA.md](docs/DATA.md) lists what was replaced in the stored runs.
 
-## Stored runs, and how to read them
+### Scripts and their parameters
+
+These are the flags you will actually touch. The full list is in each component's `_PARAMETERS.md`.
+
+| script | the flags that matter |
+|---|---|
+| `06_peer_substitution/inbound_ask.py` | `--host`, `--port` and `--file` are required. `--name` is the sender name on the prompt, `--model` picks the icon by substring, `--tid none` is the mode that completes, and `--wait` retries `/Upload` until the victim accepts |
+| `06_peer_substitution/chain.py` | `--host` and `--file` are required. `--far` for a remote target, and `--name` and `--model` as above. It sweeps for the port itself |
+| `06_peer_substitution/remote_attack.py` | `--host` accepts several addresses, comma separated, and uses whichever answers. `--pace` and `--remote` throttle the sweep, which matters across the internet |
+| `05_port_search/hunt.py` | `--host` is required. `--batch` and `--timeout` set the cost of a sweep |
+| `03_election/session.py` | `--iface` is a monitor-mode adapter, plus `--variants` and `--power`. It reads `AWDL_REGDOM` from the environment |
+| `04_exposure_window/overnight.py` | `--arms`, `--rounds` and `--max-life`. It restores every device setting it changes |
+
+Values you will need to set for your own setup are the Android device's address, the network interface name, `ANDROID_SERIAL` if more than one device is attached, `AWDL_REGDOM` before anything transmits, and the payload path. No address is fixed in the code.
+
+## Results and evaluated devices
+
+### Devices and builds we tested
+
+| device | software | role in the paper |
+|---|---|---|
+| Google Pixel 9a | Android 17, Mosey version code 39073 | receiver in the local attack (Sect. 6.4) |
+| Samsung Galaxy S26 Ultra (SM-S948B) | Android 16, Mosey version code 39073 | receiver at the remote site (Sect. 6.5), with Samsung's consent interface |
+| iPhone 16 Pro Max, MacBook Pro (Apple Silicon) | iOS 26.6, macOS | nearby Apple devices |
+| ALFA AWUS036ACM (MediaTek MT7612U, `mt76x2u` driver) | Fedora Linux 42 | frame injection for `03_election` |
+
+The paper also analyses the earlier Mosey release with version code 27391. `01_corpus/build_39073/IDENTITY.txt` records the device and build the stored corpus came from. Any Apple device that can open AirDrop can act as the nearby Apple device.
+
+### Stored runs, and how to read them
 
 The stored runs are on RDR and are restored by `fetch_evidence.py`. Each component then holds a `results/` directory with the runs behind its numbers. Each run is a `log.txt` transcript and a JSON file with the numbers, and each component's README names the decisive line in its own runs.
 
@@ -188,20 +238,9 @@ The stored runs are on RDR and are restored by `fetch_evidence.py`. Each compone
 
 To tell a local run from a remote one, read the `host` field of `chain.json`. A private address is a local run. A global address is a remote run, and its transcript also says `FAR MODE`.
 
-## Scripts and their parameters
+### Reproducing the paper
 
-These are the flags you will actually touch. The full list is in each component's `_PARAMETERS.md`.
-
-| script | the flags that matter |
-|---|---|
-| `06_peer_substitution/inbound_ask.py` | `--host`, `--port` and `--file` are required. `--name` is the sender name on the prompt, `--model` picks the icon by substring, `--tid none` is the mode that completes, and `--wait` retries `/Upload` until the victim accepts |
-| `06_peer_substitution/chain.py` | `--host` and `--file` are required. `--far` for a remote target, and `--name` and `--model` as above. It sweeps for the port itself |
-| `06_peer_substitution/remote_attack.py` | `--host` accepts several addresses, comma separated, and uses whichever answers. `--pace` and `--remote` throttle the sweep, which matters across the internet |
-| `05_port_search/hunt.py` | `--host` is required. `--batch` and `--timeout` set the cost of a sweep |
-| `03_election/session.py` | `--iface` is a monitor-mode adapter, plus `--variants` and `--power`. It reads `AWDL_REGDOM` from the environment |
-| `04_exposure_window/overnight.py` | `--arms`, `--rounds` and `--max-life`. It restores every device setting it changes |
-
-Values you will need to set for your own setup are the Android device's address, the network interface name, `ANDROID_SERIAL` if more than one device is attached, `AWDL_REGDOM` before anything transmits, and the payload path. No address is fixed in the code.
+[REPRODUCE.md](REPRODUCE.md) lists the nine major claims of the paper. For each claim, Part A gives a command that prints the evidence from the stored runs, with the exact output to expect, and Part B gives the experiment to repeat on your own devices, with every prompt, the value to enter and the expected output. Part A needs only a laptop and takes about ten minutes.
 
 ## Data and Google's binaries
 
@@ -218,21 +257,6 @@ The GitHub repository holds the code, the documentation, the unit tests and the 
 The six Mosey application packages and the native library `libmosey_daemon_ffi.so` are Google's software. We share them on RDR so that our analysis can be reproduced. `01_corpus/build_39073/SHA256SUMS.txt` lists their digests, and `01_corpus/pull_build.sh` captures the same files from your own Android device.
 
 Device names, global addresses, carrier names and the country code in the stored runs were replaced with stable placeholders, and the link-layer addresses of the one passive capture with consistent pseudonyms. Relations in the data survive. [docs/DATA.md](docs/DATA.md) describes exactly what was replaced.
-
-## Reproducing the paper
-
-[REPRODUCE.md](REPRODUCE.md) lists the nine major claims of the paper. For each claim, Part A gives a command that prints the evidence from the stored runs, with the exact output to expect, and Part B gives the experiment to repeat on your own devices, with every prompt, the value to enter and the expected output. Part A needs only a laptop and takes about ten minutes.
-
-## Devices and builds we tested
-
-| device | software | role in the paper |
-|---|---|---|
-| Google Pixel 9a | Android 17, Mosey version code 39073 | receiver in the local attack (Sect. 6.4) |
-| Samsung Galaxy S26 Ultra (SM-S948B) | Android 16, Mosey version code 39073 | receiver at the remote site (Sect. 6.5), with Samsung's consent interface |
-| iPhone 16 Pro Max, MacBook Pro (Apple Silicon) | iOS 26.6, macOS | nearby Apple devices |
-| ALFA AWUS036ACM (MediaTek MT7612U, `mt76x2u` driver) | Fedora Linux 42 | frame injection for `03_election` |
-
-The paper also analyses the earlier Mosey release with version code 27391. `01_corpus/build_39073/IDENTITY.txt` records the device and build the stored corpus came from. Any Apple device that can open AirDrop can act as the nearby Apple device.
 
 ## Repository structure
 
@@ -267,6 +291,10 @@ The paper also analyses the earlier Mosey release with version code 27391. `01_c
 
 Three components also carry an `analysis_notes/` directory with the reverse-engineering write-ups from the study, indexed by their own README.
 
+## See also
+
+[WhisperPair](https://github.com/KULeuven-COSIC/WhisperPair), COSIC's testing harness for Google Fast Pair (IEEE S&P 2026).
+
 ## Acknowledgements
 
-This work was supported by the Flemish Government through the Cybersecurity Research Program, grant number VOEWICS02. Romir Zadoo carried out part of this work during his summer internship at COSIC, KU Leuven, in 2026.
+This work was supported by the Flemish Government through the Cybersecurity Research Program, grant number VOEWICS02.

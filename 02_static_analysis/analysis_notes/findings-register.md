@@ -392,7 +392,7 @@ Google's configuration service. Both decoded, 263 entries each.
 | server-pushed config | 1 | 36 | 226 |
 
 Serbia and South Africa are on 44 in the server config and 149 in the built-in default.
-Between builds the default moved Israel and Russia from 149 to 44, toward the server config.
+Between builds the default moved Israel and Russia from 149 to 44, towards the server config.
 The study country maps to 44 in both; unknown country falls back to channel 6 in the 2.4 GHz band.
 
 ### 1.10 Version drift closed: PROVEN

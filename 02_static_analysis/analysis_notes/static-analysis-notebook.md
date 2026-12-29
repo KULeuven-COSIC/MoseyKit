@@ -878,7 +878,7 @@ base64 protobuf default. Both were decoded, 263 country entries each.
 | server-pushed Phenotype file | 1 (`"00"`) | **36** | 226 |
 
 The server config puts **RS and ZA on channel 44; the compiled default leaves them on 149.**
-And between builds the compiled default moved **IL and RU from 149 to 44**, i.e. toward the
+And between builds the compiled default moved **IL and RU from 149 to 44**, i.e. towards the
 server config, so Google is actively correcting regional baselines.
 
 Why this matters more than the earlier version of F-8. Previously we said "the radio

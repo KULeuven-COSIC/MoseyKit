@@ -95,7 +95,7 @@ open for as long as identity is Apple-issued.
 
 ### A precision point that changes the claim
 
-We drifted toward calling this "consent misbinding". That is wrong, and a reviewer would catch
+We drifted towards calling this "consent misbinding". That is wrong, and a reviewer would catch
 it. AirDrop *does* bind consent to the session: the `/Ask` (consent) and `/Upload` (bytes) must
 use the same TLS connection, and an Upload on a different connection is rejected.
 
